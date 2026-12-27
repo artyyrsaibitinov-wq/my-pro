@@ -1,27 +1,239 @@
-﻿import React,{useEffect,useRef,useState}from'react';import{createRoot}from'react-dom/client';import{useCinematicMotion}from'./animations.js';import'./style.css';
-const A={ph:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/phantom-100/page-components/phantom/phantom-discover/D-Expanding-image-fade-01-P100.jpg/jcr:content/renditions/cq5dam.web.1920.jpeg',phe:'/assets/phantom-extended.jpg',gh:'/assets/ghost.webp',gho:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/ghost-sII/in-detial/page-properties/TILE-GSII-INDETAIL-SINGLE-1_1.jpg/jcr:content/renditions/original',cu:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/cullinan_s2/cs2_discover/page-components/D-EXP-IMG-CSII-DISCOVER.jpg/jcr:content/renditions/cq5dam.web.1920.jpeg',bcu:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/bb_cullinan_s2/page-properties/RRMC-Single-Card-BBCSII-IN-DETAIL.jpg/jcr:content/renditions/original',sp:'/assets/spectre.webp',bgh:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/bb-ghost-sii/page-properties/TILE-BBGSII-INDETAIL-SINGLE-1_1.jpg/jcr:content/renditions/original',bsp:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/bb-spectre-series-ii/product/page-components/D-PRODUCT-PAGE-BLACK-BADGE-SPECTRE-SERIES-II-EXPANDING.jpg/jcr:content/renditions/cq5dam.web.1920.jpeg',int:'https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/phantom-100/page-components/phantom/phantom-discover/D-Expanding-image-fade-02-P100-EXTRA.png/jcr:content/renditions/cq5dam.web.1920.png'};
-const M=[
-{id:'phantom',n:'Phantom',c:'Седаны',tag:'Флагман',img:A.ph,alt:'Rolls-Royce Phantom',desc:'Икона присутствия. Величественный силуэт и пространство, созданное вокруг безмятежности.',story:'Phantom соединяет спокойную уверенность, внушительные пропорции и салон, который можно превратить в личное произведение искусства.',eng:'6,75-литровый V12',drive:'Задний привод',body:'Представительский седан',comfort:'Панорамный салон, акустический комфорт и индивидуальная отделка.',tech:'Architecture of Luxury и системы помощи водителю.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/phantom.html'},
-{id:'phantom-extended',n:'Phantom Extended',c:'Седаны',tag:'Удлинённый флагман',img:A.phe,alt:'Rolls-Royce Phantom Extended, фото пользователя',desc:'Ещё больше пространства для путешествия в собственном ритме.',story:'Удлинённый Phantom сохраняет величественные пропорции и предлагает больше места пассажирам заднего ряда.',eng:'6,75-литровый V12',drive:'Задний привод',body:'Удлинённый представительский седан',comfort:'Дополнительное пространство для пассажиров сзади.',tech:'Architecture of Luxury; спецификация зависит от рынка.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/phantom-extended.html'},
-{id:'ghost',n:'Ghost',c:'Седаны',tag:'Сдержанная динамика',img:A.gh,alt:'Чёрный Rolls-Royce Ghost, фото пользователя',desc:'Лаконичная выразительность и фирменное ощущение плавного движения.',story:'Ghost — сдержанное, ориентированное на водителя прочтение Rolls-Royce. Чистые линии, продуманная тишина и мягкая динамика создают чувство лёгкости.',eng:'6,75-литровый V12 twin-turbo',drive:'Полный привод, подруливание задних колёс',body:'Представительский седан',comfort:'Planar Suspension и акустически спокойный салон.',tech:'Алюминиевая Architecture of Luxury.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/ghost.html'},
-{id:'ghost-extended',n:'Ghost Extended',c:'Седаны',tag:'Больше пространства',img:A.gh,alt:'Rolls-Royce Ghost Extended',desc:'Знакомая ясность Ghost — с дополнительным пространством сзади.',story:'Extended увеличивает пространство заднего ряда и сохраняет лаконичный облик Ghost.',eng:'6,75-литровый V12 twin-turbo',drive:'Полный привод и подруливание задних колёс',body:'Удлинённый представительский седан',comfort:'Больше пространства для пассажиров заднего ряда.',tech:'Architecture of Luxury и Planar Suspension.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/ghost-extended.html'},
-{id:'cullinan',n:'Cullinan',c:'Внедорожники',tag:'SUV',img:A.cu,alt:'Rolls-Royce Cullinan Series II',desc:'Свобода маршрута в окружении утончённых материалов и спокойствия.',story:'Cullinan приглашает исследовать новые направления, сохраняя комфорт Rolls-Royce. Выразительные пропорции SUV сочетаются с просторным салоном и возможностями Bespoke.',eng:'6,75-литровый V12',drive:'Полный привод',body:'Внедорожник',comfort:'Просторный салон, высокая посадка и комфорт в дальних поездках.',tech:'Architecture of Luxury и системы помощи водителю.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/cullinan.html'},
-{id:'spectre',n:'Spectre',c:'Электромобили',tag:'Электрическое купе',img:A.sp,alt:'Чёрный Rolls-Royce Spectre, фото пользователя',desc:'Электрическая тишина. Скульптурная форма, созданная для движения без суеты.',story:'Spectre — первое полностью электрическое серийное купе Rolls-Royce. Электрическая тяга продолжает фирменную культуру тишины и плавности.',eng:'Электрическая установка, два мотора',drive:'Полный привод',body:'Купе, четыре места',comfort:'Тихий салон и Bespoke-отделка.',tech:'Запас хода Series II по циклу WLTP — до 582–628 км, зависит от версии.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/spectre.html'},
-{id:'bb-phantom',n:'Black Badge Phantom',c:'Black Badge',tag:'Запрос к консультанту',img:A.ph,alt:'Phantom; запрошенное исполнение не подтверждено',desc:'Запрос на индивидуальную интерпретацию флагмана.',story:'Black Badge Phantom не указан в актуальной официальной линейке. Карточка оставлена как запрос к консультанту, а не как серийная модель.',eng:'Не заявлена в актуальной линейке',drive:'Не указывается',body:'Не подтверждённая серийная модель',comfort:'Доступность индивидуальных решений уточняется у представителя.',tech:'Характеристики и наличие не заявляются.',url:'https://newsroom.rolls-roycemotorcars.com/products/',unconfirmed:true},
-{id:'bb-ghost',n:'Black Badge Ghost',c:'Black Badge',tag:'Black Badge',img:A.bgh,alt:'Rolls-Royce Black Badge Ghost Series II',desc:'Более смелая интонация Ghost — глубокие оттенки и выразительные детали.',story:'Black Badge Ghost раскрывает более драматичную сторону модели: тёмные акценты, специальные материалы и особая настройка.',eng:'6,75-литровый V12 twin-turbo',drive:'Полный привод, подруливание задних колёс',body:'Black Badge, представительский седан',comfort:'Сдержанный салон Ghost с выразительной отделкой.',tech:'Black Badge Planar Suspension.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/black-badge-ghost.html'},
-{id:'bb-cullinan',n:'Black Badge Cullinan',c:'Black Badge',tag:'Black Badge SUV',img:A.bcu,alt:'Rolls-Royce Black Badge Cullinan Series II',desc:'Уверенная сила Cullinan в более тёмном и выразительном прочтении.',story:'Black Badge Cullinan соединяет простор SUV с тёмной отделкой, выразительными материалами и индивидуальными акцентами.',eng:'6,75-литровый V12',drive:'Полный привод',body:'Black Badge, внедорожник',comfort:'Просторный салон и индивидуальная отделка Bespoke.',tech:'Специальные настройки Black Badge.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/black-badge-cullinan.html'},
-{id:'bb-spectre',n:'Black Badge Spectre',c:'Black Badge',tag:'Black Badge · EV',img:A.bsp,alt:'Rolls-Royce Black Badge Spectre Series II',desc:'Электрическая мощь с драматичным светом и тёмными акцентами.',story:'Black Badge Spectre усиливает выразительный характер электрического купе скульптурным кузовом и особой отделкой.',eng:'Полностью электрическая силовая установка',drive:'Полный привод',body:'Black Badge, электрическое купе',comfort:'Bespoke-материалы и тихий салон.',tech:'Показатели зависят от версии и рынка; подробности — в официальном источнике.',url:'https://www.rolls-roycemotorcars.com/en_US/showroom/black-badge-spectre.html'}];
-const cats=['Все модели','Седаны','Внедорожники','Электромобили','Black Badge'],video='https://www.youtube-nocookie.com/embed/AsgXNQ0a_a8?autoplay=1&mute=1&loop=1&playlist=AsgXNQ0a_a8&controls=0&modestbranding=1&rel=0';
-function App(){const rootRef=useRef(null),videoRef=useRef(null),[videoPaused,SvideoPaused]=useState(true),[videoReady,SvideoReady]=useState(false);const[id,Sid]=useState(location.hash.startsWith('#model/')?location.hash.slice(7):''),[filter,Sf]=useState(cats[0]),[compare,Sc]=useState([]),[menu,Sm]=useState(false),[gf,Sgf]=useState('Все'),[light,Sl]=useState(-1),[paint,Sp]=useState(0),[trim,St]=useState(0),[notice,Sn]=useState('');useEffect(()=>{const h=()=>{Sid(location.hash.startsWith('#model/')?location.hash.slice(7):'');Sm(false);Sl(-1);scrollTo(0,0)};addEventListener('hashchange',h);return()=>removeEventListener('hashchange',h)},[]);const m=M.find(x=>x.id===id),gallery=M.filter(x=>!x.unconfirmed).map(x=>({img:x.img,n:x.n,alt:x.alt,c:x.c==='Black Badge'?'Black Badge':'Экстерьер'})).concat([{img:A.int,n:'Phantom · интерьер',alt:'Интерьер Phantom',c:'Интерьер'},{img:A.gho,n:'Ghost · детали',alt:'Детали Ghost',c:'Детали'}]),shown=gallery.filter(x=>gf==='Все'||x.c===gf);useEffect(()=>{const k=e=>{if(e.key==='Escape')Sl(-1);if(light>=0&&e.key==='ArrowRight')Sl(i=>(i+1)%shown.length);if(light>=0&&e.key==='ArrowLeft')Sl(i=>(i-1+shown.length)%shown.length)};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[light,shown.length]);const go=x=>location.hash='model/'+x;function toggle(x){Sc(a=>a.includes(x)?a.filter(y=>y!==x):a.length<3?[...a,x]:a)}function send(e){e.preventDefault();let d=new FormData(e.currentTarget);let body=encodeURIComponent('Имя: '+d.get('name')+'\nEmail: '+d.get('email')+'\nТелефон: '+d.get('phone')+'\nМодель: '+d.get('model')+'\n\n'+d.get('message'));location.href='mailto:?subject='+encodeURIComponent('Запрос на консультацию Rolls-Royce')+'&body='+body;Sn('Черновик подготовлен. Добавьте адрес получателя в своей почтовой программе и отправьте письмо.')}useCinematicMotion(rootRef,id,filter);function toggleVideo(){if(!videoReady){SvideoReady(true);SvideoPaused(false);return}const command=videoPaused?'playVideo':'pauseVideo';videoRef.current?.contentWindow?.postMessage(JSON.stringify({event:'command',func:command,args:[]}),'*');SvideoPaused(!videoPaused)}function fullVideo(){const frame=videoRef.current;SvideoPaused(false);if(!videoReady)SvideoReady(true);if(frame?.requestFullscreen)frame.requestFullscreen();else frame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}
-return <div ref={rootRef} className="appShell"><header className={'nav '+(m?'solid':'')}><a className="logo" href="#home">ROLLS-ROYCE<small>MOTOR CARS · INDEPENDENT SHOWCASE</small></a><button className="menuBtn" onClick={()=>Sm(!menu)}>{menu?'Закрыть':'Меню'}</button><nav className={menu?'links mobile':'links'}><a href="#home">Главная</a><a href="#collection">Автомобили</a><a href="#bespoke">Bespoke</a><a href="#heritage">Наследие</a><a href="#gallery">Галерея</a><a href="#contact">Контакты</a></nav><a className="navCta" href="#contact">Консультация ↗</a></header>
-{m?<Detail m={m} go={go}/>:<main><section className="hero" id="home" data-motion="home"><img className="poster" src={A.ph} alt="Rolls-Royce Phantom" fetchPriority="high"/><iframe title="Фильм Rolls-Royce Phantom" className={videoPaused?'filmIdle':'filmActive'} src={videoReady?video.replace('autoplay=1',videoPaused?'autoplay=0':'autoplay=1').replace('controls=0','controls=1')+'&enablejsapi=1&playsinline=1':undefined} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ref={videoRef}></iframe><div className="shade"></div><div className="filmControls" aria-label="Управление фильмом"><button onClick={toggleVideo} aria-label={videoPaused?'Воспроизвести фильм':'Приостановить фильм'}>{videoPaused?'Воспроизвести фильм':'Пауза'}</button><button onClick={fullVideo} aria-label="Развернуть фильм">На весь экран ↗</button></div><div className="heroText"><span className="eyebrow">Goodwood · England</span><h1>Искусство<br/>совершенства</h1><p>Мир, в котором каждая деталь имеет значение.</p><div className="heroActions"><a className="button gold" href="#collection">Открыть коллекцию ↗</a><a className="button outline" href="#heritage">Исследовать мир Rolls-Royce</a></div></div><div className="heroFoot"><span>ROLLS-ROYCE MOTOR CARS</span><span>ЛИСТАЙТЕ, ЧТОБЫ ОТКРЫТЬ</span></div></section>
-<section className="intro reveal"><span className="eyebrow">The marque</span><div><h2>Совершенство<br/>в собственном ритме.</h2><p>Rolls-Royce соединяет инженерную точность с человеческим прикосновением. Это пространство для пути, впечатлений и личного выражения.</p></div><div className="rule"><span>01 — PRESENCE</span><span>02 — CRAFT</span><span>03 — BESPOKE</span></div></section>
-<section className="section" id="collection"><header className="head reveal"><div><span className="eyebrow">The collection</span><h2>Автомобили</h2></div><p>Флагманские седаны, Cullinan, электрический Spectre и особые исполнения Black Badge.</p></header><div className="filters">{cats.map(x=><button className={filter===x?'active':''} key={x} onClick={()=>Sf(x)}>{x}</button>)}</div><div className="cards">{M.filter(x=>filter===cats[0]||x.c===filter).map((x,i)=><article className="card reveal" key={x.id}><button className="cardImg" onClick={()=>go(x.id)}><img src={x.img} alt={x.alt} loading={i>2?'lazy':'eager'}/><span>0{i+1}</span><b>↗</b></button><div className="meta"><span>{x.tag}</span><label><input type="checkbox" checked={compare.includes(x.id)} onChange={()=>toggle(x.id)}/>Сравнить</label></div><h3>{x.n}</h3><p>{x.unconfirmed?'Не заявлена в актуальной линейке; карточка оставлена как запрос к консультанту.':x.desc}</p><button className="link" onClick={()=>go(x.id)}>Подробнее ↗</button></article>)}</div>{compare.length>0&&<div className="compareBar"><span>{compare.length} / 3</span><span>{compare.map(x=>M.find(y=>y.id===x).n).join(' · ')}</span><a className="button gold mini" href="#compare">Сравнить ↓</a><button onClick={()=>Sc([])}>Очистить</button></div>}</section>
-<section className="section compare" id="compare"><header className="head reveal"><div><span className="eyebrow">Compare models</span><h2>Сравнение</h2></div><p>Выбери две или три модели в коллекции, чтобы увидеть основные подтверждённые характеристики рядом.</p></header>{compare.length<2?<div className="empty">Выбери две или три модели в коллекции — здесь появится сравнение.</div>:<div className="tableWrap"><table><thead><tr><th>Характеристика</th>{compare.map(x=><th key={x}>{M.find(y=>y.id===x).n}</th>)}</tr></thead><tbody>{[['Кузов','body'],['Силовая установка','engine'],['Привод','drive'],['Комфорт','comfort'],['Технологии','tech']].map(([label,key])=><tr key={key}><th>{label}</th>{compare.map(x=><td key={x}>{M.find(y=>y.id===x)[key]}</td>)}</tr>)}</tbody></table></div>}</section>
-<section className="bespoke" id="bespoke"><img src={A.int} alt="Интерьер Rolls-Royce Phantom"/><div className="bespokeText reveal"><span className="eyebrow">Bespoke</span><h2>Ваш замысел.<br/>Наше мастерство.</h2><p>От оттенка кузова до последнего стежка Bespoke помогает воплотить личное видение в тщательно продуманных деталях.</p><div className="config"><div>Визуальная палитра <small>ДЕМОНСТРАЦИЯ</small></div><div className="swatches">{['#171818','#ded9cc','#35434a','#79675b','#67705f'].map((x,i)=><button key={x} style={{background:x}} className={paint===i?'sel':''} aria-label={'Цвет '+(i+1)} onClick={()=>Sp(i)}/>)}</div><p>Оттенок: <b>{['Midnight Black','Arctic White','Deep Atlantic','Warm Graphite','Sage Green'][paint]}</b></p><div className="trims">{['Кожа · Porcelain','Кожа · Black','Дерево · Open Pore'].map((x,i)=><button key={x} className={trim===i?'sel':''} onClick={()=>St(i)}>{x}</button>)}</div><small>Иллюстративный интерфейс, не официальная спецификация.</small></div><a className="button outline" href="#contact">Обсудить Bespoke ↗</a></div></section>
-<section className="section heritage" id="heritage"><header className="head reveal"><div><span className="eyebrow">Our heritage</span><h2>Время и мастерство</h2></div><p>История марки — разговор инженерной мысли, ремесла и собственного представления о прекрасном.</p></header><div className="timeline">{[['1904','Встреча двух характеров','Чарльз Роллс и Генри Ройс начинают сотрудничество.'],['1925','Имя Phantom','На сцену выходит новый флагман.'],['2003','Новый дом в Goodwood','Современная глава марки начинается в Западном Суссексе.'],['2018','Новый горизонт','Cullinan расширяет представление о путешествиях.'],['2023','Электрическая глава','Spectre становится первым полностью электрическим серийным Rolls-Royce.']].map(x=><article className="era reveal" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div><a className="source" href="https://newsroom.rolls-roycemotorcars.com/rolls-royce-heritage-from-1904-to-today---and-beyond" target="_blank" rel="noreferrer">История марки · официальный источник ↗</a></section>
-<section className="section gallery" id="gallery"><header className="head reveal"><div><span className="eyebrow">The gallery</span><h2>Взгляд на детали</h2></div><p>Изображения Rolls-Royce и фотографии, предоставленные для проекта.</p></header><div className="filters">{['Все','Экстерьер','Интерьер','Детали','Black Badge'].map(x=><button className={gf===x?'active':''} key={x} onClick={()=>{Sgf(x);Sl(-1)}}>{x}</button>)}</div><div className="galleryGrid">{shown.map((x,i)=><button className="galleryImg reveal" key={x.n} onClick={()=>Sl(i)}><img src={x.img} alt={x.alt} loading="lazy" decoding="async"/><span>{x.n} ↗</span></button>)}</div></section>
-<section className="section contact" id="contact"><div className="contactIntro reveal"><span className="eyebrow">Private consultation</span><h2>Продолжим<br/>разговор?</h2><p>Поделись тем, что для тебя важно. Сайт подготовит черновик письма; получателя добавь в своей почтовой программе.</p><small>НЕЗАВИСИМЫЙ КОНЦЕПТУАЛЬНЫЙ ПРОЕКТ<br/>НЕ ОФИЦИАЛЬНЫЙ ДИЛЕРСКИЙ ЦЕНТР</small></div><form className="form reveal" onSubmit={send}><label>Имя<input name="name" required autoComplete="name"/></label><label>Email<input name="email" type="email" required autoComplete="email"/></label><label>Телефон · необязательно<input name="phone" autoComplete="tel"/></label><label>Модель<select name="model" defaultValue="" required><option value="" disabled>Выберите модель</option>{M.filter(x=>!x.unconfirmed).map(x=><option key={x.id}>{x.n}</option>)}</select></label><label className="wide">Сообщение<textarea name="message" rows="4" required/></label><button className="button gold">Подготовить письмо ↗</button>{notice&&<p className="notice" role="status">{notice}</p>}<small className="wide">Отправка произойдёт после подтверждения в почтовом приложении.</small></form></section></main>}
-<footer className="footer"><a className="logo" href="#home">ROLLS-ROYCE<small>MOTOR CARS · INDEPENDENT SHOWCASE</small></a><span>Независимое исследование автомобильного дизайна</span><a href="#home">Наверх ↑</a><small>Неофициальный концептуальный проект. Название и знаки принадлежат правообладателям. Фото предоставлены пользователем или загружаются с сайта Rolls-Royce.</small></footer>{light>=0&&shown[light]&&<div className="lightbox" onClick={()=>Sl(-1)}><button className="close" onClick={()=>Sl(-1)}>×</button><button onClick={e=>{e.stopPropagation();Sl(i=>(i-1+shown.length)%shown.length)}}>←</button><figure onClick={e=>e.stopPropagation()}><img src={shown[light].img} alt={shown[light].alt}/><figcaption>{shown[light].n}</figcaption></figure><button onClick={e=>{e.stopPropagation();Sl(i=>(i+1)%shown.length)}}>→</button></div>}</div>}
-function Detail({m,go}){return <main><section className="detailHero" data-motion-model={m.id}><img src={m.img} alt={m.alt}/><div></div><a href="#collection" className="back">← Коллекция</a><div className="detailTitle"><span className="eyebrow">{m.tag} · ROLLS-ROYCE</span><h1>{m.n}</h1><p>{m.desc}</p><a className="button gold" href="#contact">Индивидуальная консультация ↗</a></div></section><section className="section detailIntro"><span className="eyebrow">The character</span><h2>{m.n}<br/><i>в деталях</i></h2><p>{m.story}</p>{m.unconfirmed&&<aside>Позиция не указана в актуальной официальной линейке. Характеристики и наличие не заявляются.</aside>}</section><section className="section detailSpecs"><header className="head"><div><span className="eyebrow">Technical & craft</span><h2>Характер модели</h2></div><p>Общие сведения по официальным материалам; комплектация зависит от года выпуска и рынка.</p></header><div className="specs">{[['Силовая установка',m.eng],['Привод',m.drive],['Формат',m.body],['Комфорт',m.comfort]].map(x=><div key={x[0]}><span>{x[0]}</span><b>{x[1]}</b></div>)}</div><div className="columns">{[['Design & exterior','Силуэт с присутствием',m.desc+' Каждая линия подчинена цельности образа и спокойной выразительности.'],['Interior & comfort','Личное пространство',m.comfort+' Материалы и детали подтверждаются в выбранной спецификации.'],['Technology','Инженерия, которую чувствуешь',m.tech],['Bespoke','Ваша история в деталях','Цвет, материалы и отделка обсуждаются индивидуально; доступность исполнения необходимо подтвердить.']].map(x=><article key={x[0]}><span className="eyebrow">{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div><a className="source" href={m.url} target="_blank" rel="noreferrer">Официальный источник и актуальные сведения ↗</a></section><section className="section detailGallery"><header className="head"><div><span className="eyebrow">A closer look</span><h2>Рассмотрите ближе</h2></div><p>Фотография модели.</p></header><img src={m.img} alt={m.alt}/><div className="related"><span className="eyebrow">Continue exploring</span>{M.filter(x=>x.id!==m.id&&!x.unconfirmed).slice(0,3).map(x=><button key={x.id} onClick={()=>go(x.id)}>{x.n} ↗</button>)}</div></section><section className="detailCta"><span className="eyebrow">A personal conversation</span><h2>Продолжим знакомство?</h2><a className="button gold" href="#contact">Связаться ↗</a></section></main>}
+﻿import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCinematicMotion } from './animations.js';
+import './style.css';
+
+const shoe = 'https://feature.com/cdn/shop/products/New-Balance-1906D-Refined-Future---White-Black-M1906DB-12-23-22-Feature-VR-5-2.jpg?v=1672782569&width=1800';
+const shoeDetail = 'https://feature.com/cdn/shop/products/New-Balance-1906D-Refined-Future---White-Black-M1906DB-12-23-22-Feature-VR-6-2.jpg?v=1672782574&width=1400';
+const eclipse = 'https://feature.com/cdn/shop/files/1906D---Eclipse-M1906DI---11-27-23---Feature--VR.jpg?v=1701387049&width=1600';
+const eclipseDetail = 'https://feature.com/cdn/shop/files/1906D---Eclipse-M1906DI---11-27-23---Feature--VR-5.jpg?v=1701387049&width=1400';
+const whiteCrimson = 'https://feature.com/cdn/shop/files/1906--White-Turtledove-Crimson-M1906DE-12-15-23-Feature-KN.jpg?v=1703114441&width=1600';
+const whiteCrimsonDetail = 'https://feature.com/cdn/shop/files/1906--White-Turtledove-Crimson-M1906DE-12-15-23-Feature-KN-4.jpg?v=1703114441&width=1400';
+const galleryAssets = [
+  { cls: 'g-large', pos: 'center', img: shoe },
+  { cls: 'g-tall', pos: '55% 40%', img: eclipseDetail },
+  { cls: 'g-small', pos: 'center 72%', img: whiteCrimsonDetail },
+  { cls: 'g-wide', pos: '35% center', img: shoeDetail },
+];
+const colorwayAssets = [
+  { code: 'M1906DB', swatch: '#dedbd1', image: shoe },
+  { code: 'M1906DI', swatch: '#31373e', image: eclipse },
+  { code: 'M1906DE', swatch: '#c6bda8', image: whiteCrimson },
+];
+
+const copy = {
+  ru: {
+    lang: 'ru', metaTitle: 'New Balance 1906D — архивная энергия', metaDescription: 'Редакционный взгляд на New Balance 1906D: деконструированный дизайн, беговое наследие и конструкция модели.',
+    language: 'Язык', languageOptions: ['Русский', 'Английский', 'Китайский'], navLabel: 'Основная навигация', brandLine: '1906D / РЕДАКЦИЯ', menu: 'МЕНЮ', close: 'ЗАКРЫТЬ', nav: ['Модель', 'Конструкция', 'Технологии', 'Подборка', 'Галерея'], navCta: 'К МОДЕЛИ',
+    heroTop: ['НАСЛЕДИЕ БЕГА · 2000-Е', 'АРХИВНАЯ ЭСТЕТИКА · ГОРОДСКАЯ СРЕДА'], heroEyebrow: 'НОВАЯ ФОРМА ЗНАКОМОГО ДВИЖЕНИЯ', heroDesc: ['Архивная энергия.', 'Городской характер.'], scroll: 'ЛИСТАЙТЕ, ЧТОБЫ ИССЛЕДОВАТЬ', heroAlt: 'Кроссовок New Balance 1906D, бело-чёрная расцветка', heroSide: 'ТЕХНИЧЕСКАЯ ЭСТЕТИКА', heroFoot: 'ДИЗАЙН КАК ДВИЖЕНИЕ',
+    storyIndex: '01 / ИДЕЯ', storyTitle: ['СОЗДАНЫ', 'ДЛЯ ДВИЖЕНИЯ.', 'ЗАМЕЧЕНЫ', 'В ГОРОДЕ.'], storyBody: '1906D переосмысляет беговую эстетику начала двухтысячных. Знакомая техническая основа получает более смелый, деконструированный характер.', storyLink: 'РАССМОТРЕТЬ ДЕТАЛИ', storyImage: 'Многослойные панели и сетка кроссовка New Balance 1906D', storyImageLabel: 'СЛОЖНАЯ ФАКТУРА. ЧИСТАЯ ФУНКЦИЯ.', storyStamp: '1906D / НОВОЕ ПРОЧТЕНИЕ', storyFoot: 'АРХИВ В ДВИЖЕНИИ',
+    detailKicker: 'РАЗБОР ФОРМЫ · 02', detailTitle: ['ДЕТАЛИ', 'НЕ СЛУЧАЙНЫ.'], detailIntro: 'Функциональные решения становятся визуальным языком. Наведите курсор или выберите точку на силуэте.', detailAlt: 'Боковой вид кроссовка New Balance 1906D', detailLabel: 'ДЕТАЛЬ', detailMove: 'СПРОЕКТИРОВАНО ДЛЯ ДВИЖЕНИЯ', points: [
+      { title: 'Слои материала', text: 'Сетчатая основа и рваные накладки формируют выразительную многослойную поверхность.' },
+      { title: 'Знак N', text: 'Контрастная боковая эмблема собирает силуэт и подчёркивает его беговое происхождение.' },
+      { title: 'Амортизация', text: 'В конструкции модели используются амортизирующие вставки в пятке и подошва для смягчения ударной нагрузки.' },
+    ],
+    techTop: 'ИНЖЕНЕРИЯ В ОСНОВЕ · 03', techClaim: 'ПРОВЕРЕННАЯ КОНСТРУКЦИЯ / НЕ ДОГАДКА', techTitle: ['ИНЖЕНЕРИЯ,', 'КОТОРУЮ', 'ЧУВСТВУЕШЬ.'], techImage: 'Подошва и амортизирующий узел New Balance 1906D', techImageLabel: 'СИСТЕМА АМОРТИЗАЦИИ', techPoints: [
+      ['01 / ПОД НОГОЙ', 'АМОРТИЗАЦИЯ ПЯТКИ', 'Амортизирующие вставки расположены в области пятки и помогают смягчать нагрузку при движении.', 'СМЯГЧЕНИЕ УДАРА'],
+      ['02 / ОПОРА', 'АМОРТИЗИРУЮЩАЯ ПОДОШВА', 'Подошва помогает смягчать ударную нагрузку и сохранять комфорт при ходьбе.', 'АМОРТИЗАЦИЯ · СЦЕПЛЕНИЕ'],
+      ['03 / СТАБИЛЬНОСТЬ', 'ОПОРА СВОДА', 'Элемент в средней части подошвы помогает поддерживать свод стопы.', 'ПОДДЕРЖКА СВОДА СТОПЫ'],
+    ], techNote: 'Описание отражает конструкцию модели. Ощущения при носке индивидуальны.',
+    horizontalLabel: 'ДВИЖЕНИЕ ПО КАДРАМ · 04', horizontalTitle: ['ПОВЕРНИ', 'ВНИМАНИЕ.'], horizontalDesktop: 'ПРОКРУТИТЕ ВНИЗ', horizontalMobile: 'ЛИСТАЙТЕ ВБОК', horizontalCards: [
+      ['СИЛУЭТ', 'Скорость,', 'запечатлённая', 'в форме.', '1906D'], ['ФАКТУРА', 'Слои, которые', 'создают характер.', 'МАТЕРИАЛ / СЕТКА'], ['ДВИЖЕНИЕ', 'Каждый элемент', 'на своём месте.', 'КОНСТРУКЦИЯ · 1906D'],
+    ], horizontalEnd: 'КОНЕЦ МАРШРУТА / 1906D', horizontalLink: 'ПЕРЕЙТИ К ГАЛЕРЕЕ',
+    colorLabel: 'АРХИВНЫЙ ВЫБОР · 05', colorTitle: ['ОДИН СИЛУЭТ.', 'РАЗНЫЕ', 'ИНТОНАЦИИ.'], colorDesc: 'Модель 1906D выпускалась в нескольких цветовых решениях. Эта редакционная подборка показывает палитру и не отражает наличие в продаже.', colorNames: ['Белый / чёрный', 'Затмение', 'Белый / песочный / малиновый'], colorSelected: 'ВЫБРАНО', colorStage: 'ЦВЕТОВАЯ ПАЛИТРА',
+    campaignLabel: 'НЕ ПРОСТО КРОССОВОК · 06', campaignTitle: ['ЭТО', 'ПОЗИЦИЯ'], campaignBody: 'Уверенный силуэт, который говорит до того, как ты сделал первый шаг.',
+    galleryLabel: 'ВЗГЛЯД БЛИЖЕ · 07', galleryTitle: ['ФОРМА', 'В КАДРЕ.'], galleryDesc: 'Наблюдение за линиями, слоями и конструкцией модели.', galleryItems: [['Форма в движении', 'СИЛУЭТ'], ['Слои и фактура', 'МАТЕРИАЛЫ'], ['Технологичная опора', 'ПОДОШВА'], ['Детали, которые работают', 'КОНСТРУКЦИЯ']], galleryFoot: 'РЕДАКЦИОННАЯ ПОДБОРКА',
+    finalLabel: 'ВАШ СЛЕДУЮЩИЙ ШАГ', finalTitle: ['НАЙДИ', 'СВОЙ'], finalBody: 'Изучите актуальные предложения у официальных продавцов New Balance в вашем регионе.', finalCta: 'ИССЛЕДОВАТЬ МОДЕЛЬ', finalStamp: ['БЕГИ', 'ПО-СВОЕМУ'], footerIntro: 'Независимый редакционный проект', footerLine: 'о дизайне и наследии модели 1906D.', footerLinks: ['Модель', 'Конструкция', 'Галерея'], footerLegal: 'NEW BALANCE — ТОВАРНЫЙ ЗНАК КОМПАНИИ NEW BALANCE ATHLETICS.', footerPhoto: 'ФОТО: FEATURE · ТРИ РАСЦВЕТКИ', copyright: '© 2026 · РЕДАКЦИОННЫЙ ПРОЕКТ',
+  },
+  en: {
+    lang: 'en', metaTitle: 'New Balance 1906D — archive in motion', metaDescription: 'An editorial look at the New Balance 1906D: deconstructed design, running heritage, and construction details.',
+    language: 'Language', languageOptions: ['Russian', 'English', 'Chinese'], navLabel: 'Main navigation', brandLine: '1906D / EDITORIAL', menu: 'MENU', close: 'CLOSE', nav: ['Model', 'Design', 'Technology', 'Selection', 'Gallery'], navCta: 'EXPLORE MODEL',
+    heroTop: ['RUNNING HERITAGE · 2000S', 'ARCHIVE AESTHETIC · CITY PACE'], heroEyebrow: 'A NEW FORM OF A FAMILIAR MOTION', heroDesc: ['Archive energy.', 'Urban character.'], scroll: 'SCROLL TO EXPLORE', heroAlt: 'New Balance 1906D sneaker in white and black', heroSide: 'TECHNICAL AESTHETIC', heroFoot: 'DESIGN IN MOTION',
+    storyIndex: '01 / THE IDEA', storyTitle: ['MADE', 'TO MOVE.', 'BUILT', 'TO BE SEEN.'], storyBody: 'The 1906D reimagines early-2000s running style. A familiar technical foundation takes on a bolder, deconstructed character.', storyLink: 'EXPLORE THE DETAILS', storyImage: 'Layered panels and mesh on the New Balance 1906D sneaker', storyImageLabel: 'COMPLEX TEXTURE. CLEAR FUNCTION.', storyStamp: '1906D / A NEW READING', storyFoot: 'ARCHIVE IN MOTION',
+    detailKicker: 'FORM STUDY · 02', detailTitle: ['EVERY', 'DETAIL MATTERS.'], detailIntro: 'Functional elements become a visual language. Hover or select a point on the silhouette.', detailAlt: 'Side view of the New Balance 1906D sneaker', detailLabel: 'DETAIL', detailMove: 'ENGINEERED FOR MOTION', points: [
+      { title: 'Layered materials', text: 'A mesh base and raw-cut overlays build a distinctive, layered surface.' },
+      { title: 'N emblem', text: 'The contrasting side mark defines the silhouette and its running heritage.' },
+      { title: 'Cushioning', text: 'The construction includes heel cushioning inserts and a shock-absorbing outsole.' },
+    ],
+    techTop: 'ENGINEERING AT THE CORE · 03', techClaim: 'CONSTRUCTION, NOT GUESSWORK', techTitle: ['ENGINEERED', 'TO BE', 'FELT.'], techImage: 'Outsole and cushioning unit of the New Balance 1906D', techImageLabel: 'CUSHIONING SYSTEM', techPoints: [
+      ['01 / UNDERFOOT', 'HEEL CUSHIONING', 'Cushioning inserts sit in the heel to help soften impact during movement.', 'IMPACT ABSORPTION'],
+      ['02 / SUPPORT', 'CUSHIONED OUTSOLE', 'The outsole helps soften impact and support everyday comfort.', 'CUSHIONING · TRACTION'],
+      ['03 / STABILITY', 'ARCH SUPPORT', 'A midfoot element helps support the arch of the foot.', 'MIDFOOT SUPPORT'],
+    ], techNote: 'This section describes the shoe construction. Wear experience varies by person.',
+    horizontalLabel: 'MOTION IN FRAMES · 04', horizontalTitle: ['SHIFT', 'YOUR FOCUS.'], horizontalDesktop: 'SCROLL DOWN', horizontalMobile: 'SWIPE SIDEWAYS', horizontalCards: [
+      ['SILHOUETTE', 'Speed,', 'captured', 'in form.', '1906D'], ['TEXTURE', 'Layers that', 'shape character.', 'MATERIAL / MESH'], ['MOTION', 'Every element', 'in its place.', 'CONSTRUCTION · 1906D'],
+    ], horizontalEnd: 'END OF THE ROUTE / 1906D', horizontalLink: 'GO TO THE GALLERY',
+    colorLabel: 'ARCHIVE SELECTION · 05', colorTitle: ['ONE SHAPE.', 'DIFFERENT', 'TONES.'], colorDesc: 'The 1906D has appeared in several colorways. This editorial selection explores the palette and does not indicate current availability.', colorNames: ['White / Black', 'Eclipse', 'White / Turtledove / Crimson'], colorSelected: 'SELECTED', colorStage: 'COLOR PALETTE',
+    campaignLabel: 'MORE THAN A SNEAKER · 06', campaignTitle: ['MAKE', 'A STATEMENT'], campaignBody: 'A confident silhouette that speaks before the first step.',
+    galleryLabel: 'A CLOSER LOOK · 07', galleryTitle: ['FORM', 'IN FRAME.'], galleryDesc: 'A study of the lines, layers, and construction of the model.', galleryItems: [['Form in motion', 'SILHOUETTE'], ['Layers and texture', 'MATERIALS'], ['Technical support', 'OUTSOLE'], ['Details at work', 'CONSTRUCTION']], galleryFoot: 'EDITORIAL SELECTION',
+    finalLabel: 'YOUR NEXT MOVE', finalTitle: ['FIND', 'YOUR'], finalBody: 'Explore current New Balance offers in your region.', finalCta: 'EXPLORE THE MODEL', finalStamp: ['RUN', 'YOUR WAY'], footerIntro: 'An independent editorial project', footerLine: 'on the design and heritage of the 1906D.', footerLinks: ['Model', 'Construction', 'Gallery'], footerLegal: 'NEW BALANCE IS A TRADEMARK OF NEW BALANCE ATHLETICS.', footerPhoto: 'IMAGES: FEATURE · THREE COLORWAYS', copyright: '© 2026 · EDITORIAL PROJECT',
+  },
+  zh: {
+    lang: 'zh-CN', metaTitle: 'New Balance 1906D — 档案灵感，持续前行', metaDescription: '探索 New Balance 1906D：解构设计、跑步传承与鞋款构造。',
+    language: '语言', languageOptions: ['俄语', '英语', '中文'], navLabel: '主导航', brandLine: '1906D / 编辑专题', menu: '菜单', close: '关闭', nav: ['鞋款', '设计', '科技', '精选', '图库'], navCta: '探索鞋款',
+    heroTop: ['跑步传承 · 千禧年代', '档案美学 · 都市节奏'], heroEyebrow: '熟悉动感，焕新表达', heroDesc: ['档案能量。', '都市个性。'], scroll: '向下探索', heroAlt: 'New Balance 1906D 白黑配色运动鞋', heroSide: '科技美学', heroFoot: '设计随动而生',
+    storyIndex: '01 / 灵感', storyTitle: ['为运动', '而造。', '为瞩目', '而生。'], storyBody: '1906D 重新演绎千禧年代初期的跑鞋风格，在熟悉的功能基础上呈现更大胆、更具解构感的个性。', storyLink: '探索设计细节', storyImage: 'New Balance 1906D 的网布与层叠鞋面', storyImageLabel: '丰富纹理，纯粹功能。', storyStamp: '1906D / 焕新演绎', storyFoot: '档案灵感，持续前行',
+    detailKicker: '造型解析 · 02', detailTitle: ['每一处', '都经过考量。'], detailIntro: '功能细节构成独特视觉语言。将鼠标移至鞋身标记，或点击查看。', detailAlt: 'New Balance 1906D 侧面', detailLabel: '细节', detailMove: '为运动而设计', points: [
+      { title: '层叠材质', text: '透气网布与不规则裁切饰片，营造丰富的层次质感。' },
+      { title: 'N 字标识', text: '醒目的侧面标识勾勒鞋身轮廓，呼应跑步基因。' },
+      { title: '缓震结构', text: '鞋跟缓震嵌件与减震外底，共同构成鞋款支撑系统。' },
+    ],
+    techTop: '核心构造 · 03', techClaim: '精细构造，经得起推敲', techTitle: ['工程设计，', '由你', '感受。'], techImage: 'New Balance 1906D 外底与缓震结构', techImageLabel: '缓震系统', techPoints: [
+      ['01 / 脚下缓震', '鞋跟缓震', '鞋跟区域设有缓震嵌件，帮助减轻运动中的冲击。', '缓冲冲击'],
+      ['02 / 稳定支撑', '减震外底', '外底有助于缓和冲击，提升日常穿着舒适感。', '缓震 · 抓地'],
+      ['03 / 足弓支撑', '中足支撑', '中足结构有助于支撑足弓。', '中足承托'],
+    ], techNote: '此处介绍鞋款构造。实际穿着感受因人而异。',
+    horizontalLabel: '逐帧感受动感 · 04', horizontalTitle: ['转移', '视线。'], horizontalDesktop: '向下滚动', horizontalMobile: '向侧边滑动', horizontalCards: [
+      ['鞋身轮廓', '将速度', '凝于', '线条之中。', '1906D'], ['材质肌理', '层层叠搭，', '塑造个性。', '材质 / 网布'], ['动态构造', '每个细节', '各司其职。', '构造 · 1906D'],
+    ], horizontalEnd: '旅程终点 / 1906D', horizontalLink: '前往图库',
+    colorLabel: '配色精选 · 05', colorTitle: ['同一轮廓。', '多种', '表达。'], colorDesc: '1906D 曾推出多种配色。此处展示部分配色，不代表当前库存或在售情况。', colorNames: ['白色 / 黑色', '暮色蓝', '白色 / 沙色 / 绯红'], colorSelected: '当前选择', colorStage: '配色灵感',
+    campaignLabel: '不止于运动鞋 · 06', campaignTitle: ['穿出', '鲜明态度'], campaignBody: '自信轮廓，让每一步都先声夺人。',
+    galleryLabel: '近距离欣赏 · 07', galleryTitle: ['定格', '鞋身之美。'], galleryDesc: '细看鞋款线条、层次与构造。', galleryItems: [['动态轮廓', '鞋身'], ['层叠纹理', '材质'], ['稳定支撑', '外底'], ['功能细节', '构造']], galleryFoot: '编辑精选',
+    finalLabel: '迈出下一步', finalTitle: ['寻找', '你的'], finalBody: '前往 New Balance 官方渠道，了解所在地区的最新产品信息。', finalCta: '探索鞋款', finalStamp: ['尽情', '奔跑'], footerIntro: '独立编辑项目', footerLine: '聚焦 1906D 的设计与传承。', footerLinks: ['鞋款', '构造', '图库'], footerLegal: 'NEW BALANCE 为 NEW BALANCE ATHLETICS 的商标。', footerPhoto: '图片来源：FEATURE · 三种配色', copyright: '© 2026 · 编辑项目',
+  },
+};
+
+function App() {
+  const root = useRef(null);
+  const [language, setLanguage] = useState(() => {
+    try { return ['ru', 'en', 'zh'].includes(localStorage.getItem('nb1906d-language')) ? localStorage.getItem('nb1906d-language') : 'ru'; }
+    catch { return 'ru'; }
+  });
+  const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState(0);
+  const [hot, setHot] = useState(0);
+  const [scroll, setScroll] = useState(0);
+  const t = copy[language];
+  const points = t.points;
+  const gallery = galleryAssets.map((item, index) => ({ ...item, title: t.galleryItems[index][0], tag: t.galleryItems[index][1] }));
+  const colorways = colorwayAssets.map((item, index) => ({ ...item, name: t.colorNames[index] }));
+  useCinematicMotion(root);
+  useEffect(() => {
+    document.documentElement.lang = t.lang;
+    document.title = t.metaTitle;
+    const description = document.querySelector('meta[name="description"]');
+    const socialTitle = document.querySelector('meta[property="og:title"]');
+    const socialDescription = document.querySelector('meta[property="og:description"]');
+    if (description) description.content = t.metaDescription;
+    if (socialTitle) socialTitle.content = t.metaTitle;
+    if (socialDescription) socialDescription.content = t.metaDescription;
+    try { localStorage.setItem('nb1906d-language', language); } catch { /* Storage can be disabled. */ }
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(refreshFrame);
+  }, [language, t]);
+  useEffect(() => {
+    const fn = () => setScroll(window.scrollY > 28);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  useEffect(() => {
+    const cursor = root.current?.querySelector('.custom-cursor');
+    const hero = root.current?.querySelector('.hero');
+    const shoeImage = root.current?.querySelector('.hero-shoe img');
+    if (!cursor || !hero || window.matchMedia('(pointer: coarse)').matches) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const move = (event) => {
+      x = event.clientX;
+      y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(() => {
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        frame = 0;
+      });
+      const bounds = hero.getBoundingClientRect();
+      if (event.clientY >= bounds.top && event.clientY <= bounds.bottom && shoeImage) {
+        const px = (event.clientX / window.innerWidth - .5) * 20;
+        const py = (event.clientY / window.innerHeight - .5) * 16;
+        shoeImage.style.setProperty('--mx', `${px}px`);
+        shoeImage.style.setProperty('--my', `${py}px`);
+      }
+      cursor.classList.toggle('is-link', Boolean(event.target.closest('a,button')));
+    };
+    const leave = () => cursor.classList.remove('is-link');
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('blur', leave);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('blur', leave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  const closeMenu = () => setMenu(false);
+  const setSiteLanguage = (nextLanguage) => {
+    setLanguage(nextLanguage);
+    setMenu(false);
+  };
+
+  return <div ref={root} className="site">
+    <div className="scroll-progress" aria-hidden="true"/>
+    <div className="custom-cursor" aria-hidden="true"/>
+    <header className={`nav ${scroll || menu ? 'solid' : ''}`}>
+      <a className="brand" href="#home" onClick={closeMenu}><span>NB</span><i>{t.brandLine}</i></a>
+      <button className="menuBtn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label={menu ? t.close : t.menu}><span>{menu ? t.close : t.menu}</span><b>{menu ? '×' : '☰'}</b></button>
+      <nav className={menu ? 'links mobile' : 'links'} aria-label={t.navLabel}>
+        {t.nav.map((label, index) => <a key={['#model','#design','#tech','#archive','#gallery'][index]} href={['#model','#design','#tech','#archive','#gallery'][index]} onClick={closeMenu}>{label}</a>)}
+      </nav>
+      <a className="navCta" href="#collection">{t.navCta} <span>↗</span></a>
+      <div className="language-switch" role="group" aria-label={t.language}><span>{t.language}</span>
+        {[['ru','RU'],['en','EN'],['zh','中文']].map(([code,label],index) => <button key={code} type="button" className={language===code?'selected':''} aria-label={t.languageOptions[index]} aria-pressed={language===code} onClick={() => setSiteLanguage(code)}>{label}</button>)}
+      </div>
+    </header>
+
+    <main>
+      <section className="hero" id="home" data-motion="home">
+        <div className="hero-glow"/><div className="hero-grid"/>
+        <div className="hero-topline"><span>{t.heroTop[0]}</span><span>{t.heroTop[1]}</span></div>
+        <div className="heroCopy"><p className="eyebrow"><i/> {t.heroEyebrow}</p><h1><span>1906</span><em>D</em></h1><div className="hero-desc"><span className="orange-line"/><p>{t.heroDesc[0]}<br/>{t.heroDesc[1]}</p></div></div><a className="scroll-link" href="#model"><span>{t.scroll}</span><b>↓</b></a>
+        <div className="hero-shoe" style={{'--mx':'0px','--my':'0px'}}><img src={shoe} alt={t.heroAlt} fetchPriority="high"/><span className="shoe-shadow"/></div>
+        <div className="hero-side"><span>{t.heroSide}</span><b>01 — 07</b></div>
+        <div className="hero-foot"><span>NEW BALANCE / 1906D</span><span>{t.heroFoot}</span><span>{t.copyright}</span></div>
+      </section>
+
+      <section className="manifesto" id="model">
+        <div className="manifesto-kicker reveal"><span className="eyebrow">{t.nav[0].toLocaleUpperCase()} · 1906D</span><span>{t.storyIndex}</span></div>
+        <div className="manifesto-main"><h2 className="reveal">{t.storyTitle[0]}<br/><span>{t.storyTitle[1]}</span><br/>{t.storyTitle[2]}<br/>{t.storyTitle[3]}</h2><div className="manifesto-copy reveal"><div className="vertical-mark">N / 1906</div><p>{t.storyBody}</p><a className="text-link" href="#design">{t.storyLink} <b>↘</b></a></div></div>
+        <div className="manifesto-image reveal"><img src={shoeDetail} alt={t.storyImage} loading="lazy"/><span>{t.storyImageLabel}</span><b>{t.storyStamp}</b></div>
+        <div className="manifesto-index"><span>{t.storyFoot}</span><span>02 — 07</span></div>
+      </section>
+
+      <section className="design" id="design">
+        <div className="sectionHead reveal"><div><span className="eyebrow">{t.detailKicker}</span><h2>{t.detailTitle[0]}<br/><span>{t.detailTitle[1]}</span></h2></div><p>{t.detailIntro}</p></div>
+        <div className="interactive-shoe"><div className="design-orbit orbit-a"/><div className="design-orbit orbit-b"/><img src={shoe} alt={t.detailAlt} loading="lazy"/>
+          {points.map((point, i) => <button key={point.title} className={`hotspot h${i+1} ${hot === i ? 'selected' : ''}`} onMouseEnter={() => setHot(i)} onFocus={() => setHot(i)} onClick={() => setHot(i)} aria-label={`${t.detailLabel} ${String(i+1).padStart(2,'0')}: ${point.title}`}><span>{String(i+1).padStart(2,'0')}</span><i/></button>)}
+          <div className="detail-pop"><span>{t.detailLabel} / {String(hot+1).padStart(2,'0')}</span><h3>{points[hot].title}</h3><p>{points[hot].text}</p></div><div className="dimension d1">1906D <i/></div><div className="dimension d2">{t.detailMove} <i/></div>
+        </div>
+        <div className="detail-rail">{points.map((p,i)=><button key={p.title} onClick={() => setHot(i)} className={hot===i?'on':''}><span>{String(i+1).padStart(2,'0')}</span><b>{p.title}</b><i>↗</i></button>)}</div>
+      </section>
+
+      <section className="tech" id="tech"><div className="tech-top"><span className="eyebrow">{t.techTop}</span><span>{t.techClaim}</span></div><h2 className="reveal">{t.techTitle[0]}<br/><em>{t.techTitle[1]}</em><br/>{t.techTitle[2]}</h2><div className="tech-body"><div className="tech-image reveal"><img src={shoeDetail} alt={t.techImage} loading="lazy"/><span>{t.techImageLabel}</span><b>1906 / D</b></div><div className="tech-list">
+          {t.techPoints.map((point,index)=><article className="tech-item reveal" key={point[1]}><span>{point[0]}</span><h3>{point[1]}</h3><p>{point[2]}</p><b>{point[3]}</b></article>)}
+        </div></div><div className="tech-note">{t.techNote}</div></section>
+
+      <section className="horizontal" id="archive" aria-label={`${t.nav[3]} · New Balance 1906D`}>
+        <div className="horizontal-intro"><span className="eyebrow">{t.horizontalLabel}</span><h2>{t.horizontalTitle[0]}<br/>{t.horizontalTitle[1]}</h2><span className="horizontal-hint"><span className="hint-desktop">{t.horizontalDesktop}</span><span className="hint-mobile">{t.horizontalMobile}</span><b>↓</b></span></div>
+        <div className="horizontal-viewport"><div className="horizontal-track">
+          <article className="horizontal-card horizontal-card-main"><img src={shoe} alt={t.heroAlt} loading="lazy"/><span>01 / {t.horizontalCards[0][0]}</span><h3>{t.horizontalCards[0][1]}<br/>{t.horizontalCards[0][2]}<br/>{t.horizontalCards[0][3]}</h3><b>{t.horizontalCards[0][4]}</b></article>
+          <article className="horizontal-card horizontal-card-detail"><img src={eclipseDetail} alt={t.galleryItems[1][0]} loading="lazy"/><span>02 / {t.horizontalCards[1][0]}</span><h3>{t.horizontalCards[1][1]}<br/>{t.horizontalCards[1][2]}</h3><b>{t.horizontalCards[1][3]}</b></article>
+          <article className="horizontal-card horizontal-card-motion"><div className="horizontal-orbit"/><img src={whiteCrimsonDetail} alt={t.techImage} loading="lazy"/><span>03 / {t.horizontalCards[2][0]}</span><h3>{t.horizontalCards[2][1]}<br/>{t.horizontalCards[2][2]}</h3><b>{t.horizontalCards[2][3]}</b></article>
+          <div className="horizontal-end"><span>{t.horizontalEnd}</span><a href="#gallery">{t.horizontalLink} ↗</a></div>
+        </div></div>
+      </section>
+
+      <section className="colorway" id="collection"><div className="colorway-left"><span className="eyebrow">{t.colorLabel}</span><h2>{t.colorTitle[0]}<br/><span>{t.colorTitle[1]}<br/>{t.colorTitle[2]}</span></h2><p>{t.colorDesc}</p><div className="swatches" role="tablist" aria-label={t.colorStage}>
+          {colorways.map((item,i)=><button key={item.code} role="tab" aria-selected={active===i} className={active===i?'chosen':''} onClick={() => setActive(i)}><i style={{'--swatch':item.swatch}}/><span>{item.name}</span><small>{item.code}</small></button>)}
+        </div><span className="colorway-caption">{t.colorSelected} / {colorways[active].name.toLocaleUpperCase(t.lang)}</span></div><div className={`colorway-stage shade-${active}`}><div className="stage-halo"/><img key={active} src={colorways[active].image} alt={`${t.heroAlt} — ${colorways[active].name}`} loading="lazy"/><span className="stage-code">1906D / 0{active+1}</span><span className="stage-note">{t.colorStage}</span><span className="stage-ring"/></div></section>
+
+      <section className="campaign"><div className="campaign-image"><img src={shoe} alt={t.heroAlt} loading="lazy"/><div className="campaign-glow"/></div><div className="campaign-copy"><span className="eyebrow">{t.campaignLabel}</span><span className="campaign-giant" aria-hidden="true">1906D</span><h2>{t.campaignTitle[0]}<br/>{t.campaignTitle[1]}<span>.</span></h2><div className="campaign-bottom"><p>{t.campaignBody}</p><span>NEW BALANCE / 1906D</span></div></div><span className="campaign-mark">N</span></section>
+
+      <section className="gallery" id="gallery"><div className="sectionHead gallery-head reveal"><div><span className="eyebrow">{t.galleryLabel}</span><h2>{t.galleryTitle[0]}<br/>{t.galleryTitle[1]}</h2></div><p>{t.galleryDesc}</p></div><div className="gallery-grid">{gallery.map((item,i)=><article className={`gallery-tile ${item.cls} reveal`} key={item.title}><img src={item.img} alt={`${t.heroAlt} — ${item.tag.toLocaleLowerCase(t.lang)}`} loading="lazy" style={{objectPosition:item.pos}}/><div className="tile-shade"/><span className="tile-tag">{item.tag} / 0{i+1}</span><h3>{item.title}</h3><b>↗</b></article>)}</div><div className="gallery-foot"><span>1906D / {t.storyStamp.split('/')[1].trim()}</span><span>{t.galleryFoot}</span></div></section>
+
+      <section className="final"><div className="final-top"><span className="eyebrow">{t.finalLabel}</span><span>NEW BALANCE / 1906D</span></div><h2>{t.finalTitle[0]}<br/>{t.finalTitle[1]} <em>1906D.</em></h2><p>{t.finalBody}</p><a className="final-button" href="https://www.newbalance.com/1906/" target="_blank" rel="noreferrer">{t.finalCta} <span>↗</span></a><span className="final-stamp">{t.finalStamp[0]}<br/>{t.finalStamp[1]}</span></section>
+    </main>
+
+    <footer className="footer"><a className="brand" href="#home"><span>NB</span><i>{t.brandLine}</i></a><p>{t.footerIntro}<br/>{t.footerLine}</p><div className="footer-links">{t.footerLinks.map((label,index)=><a key={label} href={['#model','#tech','#gallery'][index]}>{label}</a>)}</div><small>{t.footerLegal}<br/>{t.footerPhoto}</small><span className="copyright">{t.copyright}</span></footer>
+  </div>;
+}
+
 createRoot(document.getElementById('root')).render(<App/>);
